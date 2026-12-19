@@ -42,15 +42,17 @@ After installation, restart pi or run `/reload` inside an interactive session.
 
 ## Development
 
+Use Node.js 22 (at least 22.19.0) or 24 to match CI. `npm run check`, `npm run lint`, and `npm run lint:fix` also need Bun 1.5.0 on `PATH` for its built-in linter and formatter. The extension, `npm test`, and `npm run typecheck` do not require Bun.
+
 ```bash
-npm install
+npm ci
 npm test
 npm run typecheck
 npm run check
 pi -e ./src/index.ts
 ```
 
-The test suite uses vitest. TypeScript is strict, Node-only, and uses ESM imports with `.js` suffixes.
+The test suite uses Vitest. TypeScript 7.1.2 runs in strict mode with `tsc --noEmit` and ESM imports with `.js` suffixes.
 
 ## Origin
 
